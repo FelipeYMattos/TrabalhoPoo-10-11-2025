@@ -2,10 +2,12 @@ package com.example.trabalho.service;
 
 import com.example.trabalho.model.AlunoModel;
 import com.example.trabalho.repository.AlunoRepository;
+import lombok.Builder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AlunoService {
@@ -31,7 +33,17 @@ public class AlunoService {
         repository.deleteById(id);
     }
 
-    public void putPorId(Long id, AlunoModel aluno){
+    public AlunoModel update(AlunoModel aluno){
+        Optional<AlunoModel> novoAluno = repository.findById(aluno.getId());
+        updateAluno(novoAluno, aluno);
+        return repository.save(novoAluno.get());
+    }
+
+    public void updateAluno(Optional<AlunoModel> novoAluno, AlunoModel aluno){
+        novoAluno.get().setNome(aluno.getNome());
+        novoAluno.get().setMatricula(aluno.getMatricula());
+        novoAluno.get().setStatus(aluno.getStatus());
+        novoAluno.get().setCurso(aluno.getCurso());
 
     }
 
