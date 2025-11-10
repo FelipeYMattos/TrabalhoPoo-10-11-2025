@@ -33,6 +33,7 @@ public class AlunoService {
         repository.deleteById(id);
     }
 
+
     public AlunoModel update(AlunoModel aluno){
         Optional<AlunoModel> novoAluno = repository.findById(aluno.getId());
         updateAluno(novoAluno, aluno);
